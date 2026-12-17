@@ -1,0 +1,14 @@
+id = "johnny5826.openidea-jsp"
+name = "JSP Language Server"
+version = "0.1.0"
+description = "JSP language support backed by the openidea-jsp-lsp language server: hover and Go to Definition for Java/EL, JSTL tags and includes, and JavaScript in <script>, on* event attributes and javascript: links."
+authors = ["GHB"]
+homepage = "https://github.com/Johnny5826/openidea-jsp-plugin"
+license = "MIT"
+change-notes = "0.1.0 — first release: attaches openidea-jsp-lsp to .jsp/.jspx/.jspf/.jsph/.tag/.tagf/.tagx files with the server command and arguments preset."
+categories = ["languages"]
+icon = "icon.svg"
+engines.openidea = "^1.2"
+
+[[contributes.languages]]
+path = "languages/jsp-lsp.toml"
