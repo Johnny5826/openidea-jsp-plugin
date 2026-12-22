@@ -1,14 +1,25 @@
 id = "johnny5826.openidea-jsp"
 name = "JSP Language Server"
-version = "0.1.0"
-description = "JSP language support backed by the openidea-jsp-lsp language server: hover and Go to Definition for Java/EL, JSTL tags and includes, and JavaScript in <script>, on* event attributes and javascript: links."
+version = "0.2.0"
+description = "JSP language support backed by the openidea-jsp-lsp language server: hover and Go to Definition for Java/EL, JSTL tags and includes, and JavaScript in `<script>`, on* event attributes and javascript: links."
 authors = ["GHB"]
 homepage = "https://github.com/Johnny5826/openidea-jsp-plugin"
 license = "MIT"
-change-notes = "0.1.0 — first release: attaches openidea-jsp-lsp to .jsp/.jspx/.jspf/.jsph/.tag/.tagf/.tagx files with the server command and arguments preset."
+change-notes = "0.2.0 — contributes openidea-jsp-lsp to the built-in JSP language through `languageServers` instead of overriding `.jsp` detection; requires plugin API ^1.24. OpenIDEA 0.1.60+ already ships this server in its built-in JSP definition."
 categories = ["languages"]
 icon = "icon.svg"
-engines.openidea = "^1.2"
+engines.openidea = "^1.24"
 
-[[contributes.languages]]
-path = "languages/jsp-lsp.toml"
+[capabilities]
+optional = ["process:openidea-jsp-lsp"]
+
+[capabilities.reasons]
+"process:openidea-jsp-lsp" = "Runs the openidea-jsp-lsp language server for JSP hover, navigation, completion and diagnostics."
+
+[[contributes.languageServers]]
+name = "openidea-jsp-lsp"
+command = "openidea-jsp-lsp"
+args = ["--stdio"]
+root-markers = ["pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts"]
+languages = ["jsp"]
+install-hint = "Install Node.js 20+ and unpack openidea-jsp-lsp from https://github.com/Johnny5826/openidea-jsp-lsp/releases, then install it globally so openidea-jsp-lsp is on PATH: npm install -g ./openidea-jsp-lsp-0.3.0.tgz"

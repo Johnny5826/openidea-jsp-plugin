@@ -2,7 +2,7 @@
 
 An [OpenIDEA](https://github.com/l0ng-ai/openidea) plugin that adds JSP language support through the external [`openidea-jsp-lsp`](https://github.com/Johnny5826/openidea-jsp-lsp) language server.
 
-The plugin contributes a JSP language definition with the language server command and arguments already configured, so users install it from **Settings › Plugins** instead of adding `node …/server.js --stdio` manually.
+The plugin contributes the server to the built-in `jsp` language with `[[contributes.languageServers]]` (plugin API `^1.24`), so users install it from **Settings › Plugins** instead of adding `node …/server.js --stdio` manually. It does not define a separate language or change `.jsp` file detection.
 
 ## Features
 
@@ -16,7 +16,7 @@ Backed by `openidea-jsp-lsp` 0.3.0 or newer:
 
 ## Requirements
 
-- OpenIDEA with plugin support (plugin API `^1.2`).
+- OpenIDEA with plugin API `^1.24` (OpenIDEA 0.1.61 or newer).
 - Node.js 20 or newer.
 - `openidea-jsp-lsp` available as the `openidea-jsp-lsp` executable on `PATH`.
 
@@ -31,6 +31,8 @@ openidea-jsp-lsp --version
 
 On Windows, npm creates `openidea-jsp-lsp.cmd` in the global npm bin directory, which is on `PATH` by default.
 
+Install the server **before** approving the plugin's process permission. If the permission was already allowed while the executable was missing, clear it in **Settings › Plugins** and allow it again after installing the server so the IDE can pin the resolved executable.
+
 Optional server arguments such as `--maven-repo <dir>` and `--jdk-src <jdk>/src.zip` can be appended to the server's **Arguments** in **Settings › Languages & Frameworks › Language Servers**. Without them the server auto-detects `~/.m2/repository` and `JAVA_HOME/src.zip`.
 
 ## Install the plugin
@@ -44,13 +46,15 @@ Optional server arguments such as `--maven-repo <dir>` and `--jdk-src <jdk>/src.
 
 | Capability | Why |
 | --- | --- |
-| `process:openidea-jsp-lsp` | Starts the external JSP language server. It is derived from the contributed language definition's `language-servers` entry and can be refused (the rest of the IDE keeps working). |
+| `process:openidea-jsp-lsp` | Runs the external JSP language server. It is optional and can be refused; the language still works. |
 
 The plugin itself has no code component, does not access the network, and only reads local project files through the language server.
 
 ## How JSP files are detected
 
-A plugin language cannot reuse the built-in `jsp` id or its extensions, so the contributed `jsp-lsp` language claims `.jsp`, `.jspx`, `.jspf`, `.jsph`, `.tag`, `.tagf` and `.tagx` files with filename patterns and keeps the built-in `JSP` editor mode for highlighting, comments and indentation. Uninstalling the plugin returns these files to the built-in JSP definition and highlighting.
+The plugin does not contribute a language definition or file-name patterns, so `.jsp`, `.jspx`, `.jspf`, `.jsph`, `.tag`, `.tagf` and `.tagx` files stay with the built-in `jsp` language and its highlighting, comments and indentation. The contributed server is appended to the built-in JSP language's server list; a server of the same name in the built-in definition takes precedence.
+
+OpenIDEA 0.1.60 and newer already declares `openidea-jsp-lsp` in the built-in JSP language definition. On OpenIDEA 0.1.61 or newer (plugin API `^1.24`), the built-in entry wins on the same server name, so plugin 0.2.0 is optional and changes nothing beyond listing the server. OpenIDEA 0.1.60 is API 1.23 and cannot load 0.2.0, so it keeps using plugin 0.1.0 from the earlier release even though its built-in JSP definition already provides the server.
 
 ## Build and package
 
@@ -61,7 +65,7 @@ openidea-plugin check .
 openidea-plugin pack . --key publisher.key --publisher johnny5826
 ```
 
-`pack` writes `johnny5826.openidea-jsp-0.1.0.oiplugin`. Keep the signing key private and do not commit it.
+`pack` writes `johnny5826.openidea-jsp-0.2.0.oiplugin`. Keep the signing key private and do not commit it.
 
 ## License
 
