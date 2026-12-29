@@ -6,11 +6,12 @@ The plugin contributes the server to the built-in `jsp` language with `[[contrib
 
 ## Features
 
-Backed by `openidea-jsp-lsp` 0.3.0 or newer:
+Backed by `openidea-jsp-lsp` 0.3.1 or newer:
 
 - Hover and Go to Definition for Java code in JSP scriptlets and expressions, EL `${...}` / `#{...}`, JSTL tags and `fn:` functions, includes and `jsp:useBean`.
 - Model attributes from Spring `model.addAttribute` / `request.setAttribute` / `@ModelAttribute`, Lombok getters/setters, `c:forEach` element types, and external Maven/JDK sources.
 - JavaScript navigation in inline `<script>`, referenced `<script src="...">` files, `on*` event attributes (`onclick`, `onLoad`, …) and `href="javascript:..."` links.
+- CSS class navigation: hover and Go to Definition on HTML `class="..."` values, resolving `.class` selectors in inline `<style>`, linked/imported local stylesheets, and the project-wide CSS index.
 - Completion, signature help, diagnostics, document symbols, document links and folding.
 - Root markers: `pom.xml`, `build.gradle`, `build.gradle.kts`, `settings.gradle`, `settings.gradle.kts`.
 
@@ -25,7 +26,7 @@ Backed by `openidea-jsp-lsp` 0.3.0 or newer:
 Download a release from [openidea-jsp-lsp releases](https://github.com/Johnny5826/openidea-jsp-lsp/releases) and install the tarball globally:
 
 ```sh
-npm install -g ./openidea-jsp-lsp-0.3.0.tgz
+npm install -g ./openidea-jsp-lsp-0.3.1.tgz
 openidea-jsp-lsp --version
 ```
 

@@ -22,4 +22,4 @@ command = "openidea-jsp-lsp"
 args = ["--stdio"]
 root-markers = ["pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts"]
 languages = ["jsp"]
-install-hint = "Install Node.js 20+ and unpack openidea-jsp-lsp from https://github.com/Johnny5826/openidea-jsp-lsp/releases, then install it globally so openidea-jsp-lsp is on PATH: npm install -g ./openidea-jsp-lsp-0.3.0.tgz"
+install-hint = "Install Node.js 20+ and unpack openidea-jsp-lsp from https://github.com/Johnny5826/openidea-jsp-lsp/releases, then install it globally so openidea-jsp-lsp is on PATH: npm install -g ./openidea-jsp-lsp-0.3.1.tgz"
