@@ -55,7 +55,7 @@ The plugin itself has no code component, does not access the network, and only r
 
 The plugin does not contribute a language definition or file-name patterns, so `.jsp`, `.jspx`, `.jspf`, `.jsph`, `.tag`, `.tagf` and `.tagx` files stay with the built-in `jsp` language and its highlighting, comments and indentation. The contributed server is appended to the built-in JSP language's server list; a server of the same name in the built-in definition takes precedence.
 
-OpenIDEA 0.1.60 and newer already declares `openidea-jsp-lsp` in the built-in JSP language definition. On OpenIDEA 0.1.61 or newer (plugin API `^1.24`), the built-in entry wins on the same server name, so plugin 0.2.0 is optional and changes nothing beyond listing the server. OpenIDEA 0.1.60 is API 1.23 and cannot load 0.2.0, so it keeps using plugin 0.1.0 from the earlier release even though its built-in JSP definition already provides the server.
+OpenIDEA 0.1.60 and newer already declares `openidea-jsp-lsp` in the built-in JSP language definition. On OpenIDEA 0.1.61 or newer (plugin API `^1.24`), the built-in entry wins on the same server name, so the plugin is optional and changes nothing beyond listing the server. OpenIDEA 0.1.60 is API 1.23 and cannot load plugin 0.2.x, so it keeps using plugin 0.1.0 from the earlier release even though its built-in JSP definition already provides the server.
 
 ## Build and package
 
@@ -63,10 +63,13 @@ Use the `openidea-plugin` tool from OpenIDEA:
 
 ```sh
 openidea-plugin check .
+# Unsigned local package:
+openidea-plugin pack . --out dist/johnny5826.openidea-jsp-0.2.1.oiplugin
+# Publisher-signed package for the marketplace:
 openidea-plugin pack . --key publisher.key --publisher johnny5826
 ```
 
-`pack` writes `johnny5826.openidea-jsp-0.2.0.oiplugin`. Keep the signing key private and do not commit it.
+`pack` writes `johnny5826.openidea-jsp-0.2.1.oiplugin`. Keep the signing key private and do not commit it.
 
 ## License
 

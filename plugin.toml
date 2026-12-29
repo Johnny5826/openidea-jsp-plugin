@@ -1,11 +1,11 @@
 id = "johnny5826.openidea-jsp"
 name = "JSP Language Server"
-version = "0.2.0"
-description = "JSP language support backed by the openidea-jsp-lsp language server: hover and Go to Definition for Java/EL, JSTL tags and includes, and JavaScript in `<script>`, on* event attributes and javascript: links."
+version = "0.2.1"
+description = "JSP language support backed by the openidea-jsp-lsp language server: hover and Go to Definition for Java/EL, JSTL tags and includes, CSS classes in HTML `class` attributes, and JavaScript in `<script>`, on* event attributes and javascript: links."
 authors = ["GHB"]
 homepage = "https://github.com/Johnny5826/openidea-jsp-plugin"
 license = "MIT"
-change-notes = "0.2.0 — contributes openidea-jsp-lsp to the built-in JSP language through `languageServers` instead of overriding `.jsp` detection; requires plugin API ^1.24. OpenIDEA 0.1.60+ already ships this server in its built-in JSP definition."
+change-notes = "0.2.1 — point the openidea-jsp-lsp install hint at 0.3.1, which adds CSS class navigation from JSP `class` attributes; requires plugin API ^1.24."
 categories = ["languages"]
 icon = "icon.svg"
 engines.openidea = "^1.24"
