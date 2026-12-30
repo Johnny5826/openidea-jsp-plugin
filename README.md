@@ -6,12 +6,13 @@ The plugin contributes the server to the built-in `jsp` language with `[[contrib
 
 ## Features
 
-Backed by `openidea-jsp-lsp` 0.3.1 or newer:
+Backed by `openidea-jsp-lsp` 0.4.0 or newer:
 
 - Hover and Go to Definition for Java code in JSP scriptlets and expressions, EL `${...}` / `#{...}`, JSTL tags and `fn:` functions, includes and `jsp:useBean`.
 - Model attributes from Spring `model.addAttribute` / `request.setAttribute` / `@ModelAttribute`, Lombok getters/setters, `c:forEach` element types, and external Maven/JDK sources.
 - JavaScript navigation in inline `<script>`, referenced `<script src="...">` files, `on*` event attributes (`onclick`, `onLoad`, …) and `href="javascript:..."` links.
 - CSS class navigation: hover and Go to Definition on HTML `class="..."` values, resolving `.class` selectors in inline `<style>`, linked/imported local stylesheets, and the project-wide CSS index.
+- Classpath bytecode resolution for classes without sources from `WEB-INF/lib`, `WEB-INF/classes`, Maven/Eclipse/IntelliJ/Ant metadata, workspace jars and JDK `jmods`/`rt.jar`; `<%! ... %>` declaration blocks are analyzed as Java.
 - Completion, signature help, diagnostics, document symbols, document links and folding.
 - Root markers: `pom.xml`, `build.gradle`, `build.gradle.kts`, `settings.gradle`, `settings.gradle.kts`.
 
@@ -26,7 +27,7 @@ Backed by `openidea-jsp-lsp` 0.3.1 or newer:
 Download a release from [openidea-jsp-lsp releases](https://github.com/Johnny5826/openidea-jsp-lsp/releases) and install the tarball globally:
 
 ```sh
-npm install -g ./openidea-jsp-lsp-0.3.1.tgz
+npm install -g ./openidea-jsp-lsp-0.4.0.tgz
 openidea-jsp-lsp --version
 ```
 
@@ -34,7 +35,7 @@ On Windows, npm creates `openidea-jsp-lsp.cmd` in the global npm bin directory, 
 
 Install the server **before** approving the plugin's process permission. If the permission was already allowed while the executable was missing, clear it in **Settings › Plugins** and allow it again after installing the server so the IDE can pin the resolved executable.
 
-Optional server arguments such as `--maven-repo <dir>` and `--jdk-src <jdk>/src.zip` can be appended to the server's **Arguments** in **Settings › Languages & Frameworks › Language Servers**. Without them the server auto-detects `~/.m2/repository` and `JAVA_HOME/src.zip`.
+Optional server arguments such as `--maven-repo <dir>`, `--jdk-home <dir>`, `--classpath <jars-or-classes>` and `--jdk-src <jdk>/src.zip` can be appended to the server's **Arguments** in **Settings › Languages & Frameworks › Language Servers**. Without them the server follows the project's OpenIDEA Maven settings and auto-detects the local repository, JDK and project classpath.
 
 ## Install the plugin
 
